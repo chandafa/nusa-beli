@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keranjang & Checkout — NusaBeli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .cartwrap { display: grid; grid-template-columns: 1fr 380px; gap: 20px; align-items: start; }
+  .citem { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--bg-2); align-items: center; }
+  .citem:last-child { border: none; }
+  .cimg { width: 84px; height: 84px; border-radius: 11px; object-fit: cover; background: var(--bg-2); flex-shrink: 0; }
+  .cinfo { flex: 1; min-width: 0; }
+  .cname { font-size: 14px; font-weight: 700; }
+  .cflash { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; color: var(--red); background: var(--red-soft); border-radius: 6px; padding: 3px 8px; margin-top: 5px; }
+  .cprice { font-size: 15px; font-weight: 800; margin-top: 6px; }
+  .cstrike { font-size: 11.5px; color: var(--text-3); text-decoration: line-through; margin-left: 7px; font-weight: 600; }
+  .qty { display: flex; align-items: center; gap: 0; border: 1.5px solid var(--border); border-radius: 9px; overflow: hidden; }
+  .qty button { width: 34px; height: 34px; font-size: 17px; font-weight: 800; color: var(--green); background: #fff; }
+  .qty button:hover { background: var(--green-soft); }
+  .qty span { width: 38px; text-align: center; font-size: 13.5px; font-weight: 800; }
+  .cdel { color: var(--text-3); font-size: 19px; margin-left: 14px; }
+  .cdel:hover { color: var(--red); }
+
+  .stepper { display: flex; gap: 0; margin-bottom: 20px; background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .stp { flex: 1; padding: 13px 16px; font-size: 12.5px; font-weight: 700; color: var(--text-3); display: flex; align-items: center; gap: 9px; border-right: 1px solid var(--border); }
+  .stp:last-child { border-right: none; }
+  .stp .n { width: 24px; height: 24px; border-radius: 50%; background: var(--bg-2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+  .stp.on { color: var(--green-dark); background: var(--green-soft); }
+  .stp.on .n { background: var(--green); color: #fff; }
+
+  .vopt { display: flex; gap: 12px; padding: 12px; border: 1.6px solid var(--border); border-radius: 11px; margin-bottom: 10px; cursor: pointer; transition: all .12s; align-items: flex-start; }
+  .vopt:hover { border-color: var(--green); }
+  .vopt.sel { border-color: var(--green); background: var(--green-soft); }
+  .vopt.dis { opacity: .55; cursor: not-allowed; }
+  .vopt .vi { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 19px; color: #fff; flex-shrink: 0; }
+  .vopt .vn { font-size: 13px; font-weight: 800; }
+  .vopt .vd { font-size: 11.5px; color: var(--text-2); margin-top: 2px; }
+  .vopt .vben { font-size: 11.5px; font-weight: 800; color: var(--green-dark); margin-top: 4px; }
+  .vopt .vno { font-size: 11.5px; font-weight: 700; color: var(--red); margin-top: 4px; }
+  .vopt input { margin-top: 12px; accent-color: var(--green); }
+
+  .sumrow { display: flex; justify-content: space-between; font-size: 13.5px; padding: 7px 0; color: var(--text-2); font-weight: 600; }
+  .sumrow b { color: var(--text); }
+  .sumrow.disc { color: var(--green-dark); font-weight: 700; }
+  .sumtotal { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; padding: 13px 0 4px; border-top: 1.5px dashed var(--border); margin-top: 8px; }
+  .paybtn { width: 100%; background: var(--green); color: #fff; font-size: 15px; font-weight: 800; border-radius: 11px; padding: 14px 0; margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 9px; }
+  .paybtn:hover { background: var(--green-dark); }
+  .paybtn:disabled { background: var(--border); color: var(--text-3); cursor: not-allowed; }
+  .ptsnote { font-size: 11.5px; color: var(--text-2); text-align: center; margin-top: 10px; font-weight: 600; }
+  .ordcard { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+  .ordhead { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-2); font-weight: 600; }
+  .orditems { font-size: 12.5px; color: var(--text-2); margin-top: 8px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div class="minibar"><div class="minibar-in">
+  <a href="#">Download Aplikasi NusaBeli</a><a href="#">Tentang</a><a href="seller.html">Mulai Berjualan</a>
+  <div class="right"><a href="voucher.html">Promo</a><a href="#">Bantuan</a></div>
+</div></div>
+
+<div class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html">Nusa<span>Beli</span></a>
+    <button class="cat-btn"><iconify-icon icon="solar:widget-5-linear"></iconify-icon> Kategori</button>
+    <div class="searchbox">
+      <input type="text" placeholder="Cari kopi gayo, batik, madu sumbawa…">
+      <button class="go"><iconify-icon icon="solar:magnifer-linear"></iconify-icon></button>
+    </div>
+    <div class="hicons">
+      <a class="hicon" href="cart.html" title="Keranjang"><iconify-icon icon="solar:cart-large-2-linear"></iconify-icon><span class="hbadge" id="cartBadge" style="display:none;">0</span></a>
+      <div class="bellwrap">
+        <button class="hicon" id="bellBtn"><iconify-icon icon="solar:bell-linear"></iconify-icon><span class="hbadge">4</span></button>
+        <div class="belldrop" id="bellDrop"><div class="bh">Notifikasi Promosi <a href="#">Tandai dibaca</a></div><div id="bellList"></div></div>
+      </div>
+      <div class="hdivider"></div>
+      <a class="userchip" href="poin.html">
+        <div class="uavatar">CK</div>
+        <div><div class="uname">Candra K.</div><div class="upoints"><iconify-icon icon="solar:star-bold"></iconify-icon> <span id="pointsChip">… Poin</span></div></div>
+      </a>
+    </div>
+  </div>
+  <div class="quicklinks">
+    <a href="index.html#flash" class="hot">⚡ Flash Sale</a><a href="voucher.html">Voucher</a><a href="poin.html">NusaPoints</a><a href="cart.html">Keranjang</a><a href="seller.html">Seller Center</a>
+  </div>
+</div>
+
+<div class="page">
+  <div class="crumb">Beranda / <b>Keranjang & Checkout</b></div>
+
+  <!-- Stepper: alur jelas untuk pengguna -->
+  <div class="stepper">
+    <div class="stp on"><span class="n">1</span> Pilih Barang</div>
+    <div class="stp on" id="step2"><span class="n">2</span> Pilih Voucher</div>
+    <div class="stp" id="step3"><span class="n">3</span> Bayar & Dapat Poin</div>
+  </div>
+
+  <div class="cartwrap">
+    <!-- KIRI: item keranjang -->
+    <div>
+      <div class="panel">
+        <h3><iconify-icon icon="solar:cart-large-2-bold" style="color:var(--green);"></iconify-icon> Keranjang Belanja <span id="cartN" style="color:var(--text-3); font-weight:600; font-size:13px;"></span></h3>
+        <div id="cartItems"><div class="empty">Memuat…</div></div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <h3><iconify-icon icon="solar:history-bold" style="color:var(--text-2);"></iconify-icon> Pesanan Terakhir</h3>
+        <div id="orderList"><div class="empty">Belum ada pesanan.</div></div>
+      </div>
+    </div>
+
+    <!-- KANAN: voucher + ringkasan -->
+    <div>
+      <div class="panel">
+        <h3><iconify-icon icon="solar:ticket-sale-bold" style="color:var(--green);"></iconify-icon> Pakai Voucher</h3>
+        <div id="voucherOptions"><div class="empty">Memuat…</div></div>
+        <a href="voucher.html" style="font-size:12px; font-weight:700; color:var(--green);">+ Klaim voucher lainnya</a>
+      </div>
+
+      <div class="panel" style="margin-top:16px;">
+        <h3><iconify-icon icon="solar:bill-list-bold" style="color:var(--text-2);"></iconify-icon> Ringkasan Belanja</h3>
+        <div id="summary"><div class="empty">—</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/store.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  let selectedVoucher = null;
+
+  async function renderCart() {
+    let cart;
+    try { cart = await NB.api("/api/cart"); }
+    catch (e) {
+      document.getElementById("cartItems").innerHTML =
+        `<div class="empty">⚠️ Terjadi kesalahan memuat data: ${e.message}</div>`;
+      return;
+    }
+
+    document.getElementById("cartN").textContent = cart.count ? `(${cart.count} barang)` : "";
+    const host = document.getElementById("cartItems");
+    if (!cart.items.length) {
+      host.innerHTML = `<div class="empty">Keranjang masih kosong.<br><br>
+        <a href="index.html#flash" class="primary-btn"><iconify-icon icon="solar:bolt-bold"></iconify-icon> Belanja di Flash Sale</a></div>`;
+    } else {
+      host.innerHTML = cart.items.map(it => `
+        <div class="citem">
+          <img class="cimg" src="${it.img}" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${it.seed}/160/160'">
+          <div class="cinfo">
+            <div class="cname">${it.name}</div>
+            ${it.flash ? `<span class="cflash"><iconify-icon icon="solar:bolt-bold"></iconify-icon> Harga Flash Sale</span>` : ""}
+            <div class="cprice">${NB.fmtRp(it.price)}${it.orig_price ? `<span class="cstrike">${NB.fmtRp(it.orig_price)}</span>` : ""}</div>
+          </div>
+          <div class="qty">
+            <button onclick="setQty(${it.id}, ${it.qty - 1})">−</button><span>${it.qty}</span><button onclick="setQty(${it.id}, ${it.qty + 1})">+</button>
+          </div>
+          <button class="cdel" title="Hapus" onclick="delItem(${it.id})"><iconify-icon icon="solar:trash-bin-trash-bold"></iconify-icon></button>
+        </div>`).join("");
+    }
+    await renderPreview();
+    renderOrders();
+    NB.bootstrap();
+  }
+
+  async function renderPreview() {
+    let pv;
+    try { pv = await NB.api("/api/checkout/preview", "POST", { voucher_id: selectedVoucher }); }
+    catch (e) { selectedVoucher = null; pv = await NB.api("/api/checkout/preview", "POST", {}); NB.err(e); }
+
+    // opsi voucher (hanya yang sudah diklaim) + alasan jika tak memenuhi syarat — rule engine transparan
+    const vh = document.getElementById("voucherOptions");
+    if (!pv.options.length) {
+      vh.innerHTML = `<div class="empty" style="padding:14px 0;">Belum ada voucher yang diklaim.</div>`;
+    } else {
+      const colors = { diskon: "linear-gradient(160deg,#03AC0E,#2BB673)", ongkir: "linear-gradient(160deg,#0A6EBD,#2E9CDB)", cashback: "linear-gradient(160deg,#C98A00,#F6A609)", toko: "linear-gradient(160deg,#7C3AED,#A78BFA)" };
+      vh.innerHTML = pv.options.map(o => {
+        const sel = selectedVoucher === o.id;
+        const ben = o.discount + o.ship_discount;
+        const benTxt = o.eligible
+          ? (o.vtype === "cashback"
+              ? `<div class="vben">+ Cashback ${NB.fmtRp(o.cashback)} → ${NB.fmtPts(Math.floor(o.cashback / 10))} poin</div>`
+              : `<div class="vben">Hemat ${NB.fmtRp(ben)}</div>`)
+          : `<div class="vno"><iconify-icon icon="solar:info-circle-bold"></iconify-icon> ${o.reason}</div>`;
+        return `
+        <label class="vopt ${sel ? "sel" : ""} ${o.eligible ? "" : "dis"}" onclick="${o.eligible ? `pickVoucher('${o.id}')` : ""}; return false;">
+          <div class="vi" style="background:${colors[o.vtype] || colors.diskon};"><iconify-icon icon="${o.icon}"></iconify-icon></div>
+          <div style="flex:1;">
+            <div class="vn">${o.title}</div>
+            <div class="vd">${o.description}</div>
+            ${benTxt}
+          </div>
+          <input type="radio" name="vsel" ${sel ? "checked" : ""} ${o.eligible ? "" : "disabled"}>
+        </label>`;
+      }).join("");
+    }
+
+    // ringkasan
+    const s = document.getElementById("summary");
+    const hasItems = pv.subtotal > 0;
+    s.innerHTML = `
+      <div class="sumrow"><span>Subtotal</span><b>${NB.fmtRp(pv.subtotal)}</b></div>
+      ${pv.discount ? `<div class="sumrow disc"><span>Diskon voucher${pv.voucher_title ? "" : ""}</span><span>− ${NB.fmtRp(pv.discount)}</span></div>` : ""}
+      <div class="sumrow"><span>Ongkos kirim</span><b>${NB.fmtRp(pv.shipping)}</b></div>
+      ${pv.ship_discount ? `<div class="sumrow disc"><span>Potongan ongkir</span><span>− ${NB.fmtRp(pv.ship_discount)}</span></div>` : ""}
+      ${pv.cashback_rp ? `<div class="sumrow disc"><span>Cashback (masuk poin)</span><span>+ ${NB.fmtPts(pv.cashback_points)} poin</span></div>` : ""}
+      <div class="sumtotal"><span>Total Bayar</span><span style="color:var(--green-dark);">${NB.fmtRp(pv.grand)}</span></div>
+      <button class="paybtn" ${hasItems ? "" : "disabled"} onclick="doCheckout()">
+        <iconify-icon icon="solar:card-send-bold"></iconify-icon> Bayar Sekarang
+      </button>
+      <div class="ptsnote">⭐ Kamu akan dapat <b>${NB.fmtPts(pv.points_earned + (pv.cashback_points || 0))} NusaPoints</b> dari transaksi ini</div>`;
+
+    document.getElementById("step3").classList.toggle("on", hasItems && !!selectedVoucher);
+  }
+
+  function pickVoucher(id) {
+    selectedVoucher = selectedVoucher === id ? null : id;   // klik lagi = batal pilih
+    renderPreview();
+  }
+
+  async function setQty(id, qty) {
+    try { await NB.api("/api/cart", "PATCH", { id, qty }); renderCart(); } catch (e) { NB.err(e); }
+  }
+  async function delItem(id) {
+    try { await NB.api("/api/cart?id=" + id, "DELETE"); NB.toast("Barang dihapus dari keranjang.", "solar:trash-bin-trash-bold"); renderCart(); } catch (e) { NB.err(e); }
+  }
+
+  async function doCheckout() {
+    try {
+      const r = await NB.api("/api/checkout", "POST", { voucher_id: selectedVoucher });
+      const o = r.order;
+      selectedVoucher = null;
+      NB.modalInfo("Pembayaran Berhasil! 🎉", `
+        <div style="line-height:2;">
+          Nomor pesanan: <b>#${o.code}</b><br>
+          Subtotal: <b>${NB.fmtRp(o.subtotal)}</b><br>
+          ${o.discount ? `Diskon voucher: <b style="color:var(--green-dark);">− ${NB.fmtRp(o.discount)}</b><br>` : ""}
+          Ongkir: <b>${NB.fmtRp(o.shipping)}</b>${o.ship_discount ? ` <b style="color:var(--green-dark);">(− ${NB.fmtRp(o.ship_discount)})</b>` : ""}<br>
+          ${o.voucher_title ? `Voucher dipakai: <b>${o.voucher_title}</b><br>` : ""}
+          <span style="font-size:16px;">Total dibayar: <b style="color:var(--green-dark);">${NB.fmtRp(o.grand)}</b></span><br>
+          ⭐ NusaPoints masuk: <b>+${NB.fmtPts(o.points_earned + o.cashback_points)}</b>
+        </div>`, "Lanjut Belanja");
+      renderCart();
+    } catch (e) { NB.err(e); }
+  }
+
+  async function renderOrders() {
+    try {
+      const orders = await NB.api("/api/orders");
+      if (!orders.length) return;
+      document.getElementById("orderList").innerHTML = orders.map(o => `
+        <div class="ordcard">
+          <div class="ordhead">
+            <b style="color:var(--text);">#${o.code}</b> · ${o.created_at}
+            <span class="pill p-on" style="margin-left:auto;">Berhasil</span>
+          </div>
+          <div class="orditems">${o.items.map(i => `${i.qty}× ${i.name}`).join(" · ")}</div>
+          <div class="ordhead" style="margin-top:7px;">
+            ${o.voucher_title ? `🎟️ ${o.voucher_title} · ` : ""}Total <b style="color:var(--green-dark); margin-left:4px;">${NB.fmtRp(o.grand)}</b>
+            <span style="margin-left:auto; color:var(--gold); font-weight:800;">+${NB.fmtPts(o.points_earned + o.cashback_points)} poin</span>
+          </div>
+        </div>`).join("");
+    } catch (e) {}
+  }
+
+  document.addEventListener("DOMContentLoaded", renderCart);
+</script>
+</body>
+</html>

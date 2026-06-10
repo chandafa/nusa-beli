@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seller Center — Dashboard Promosi & NusaAds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="seller-layout">
+  <!-- SIDEBAR -->
+  <div class="sside">
+    <a class="sbrand" href="index.html">Nusa<span>Beli</span></a>
+    <div class="ssub">SELLER CENTER</div>
+    <div class="smenu">
+      <div class="smlbl">Utama</div>
+      <a class="smi" href="index.html"><iconify-icon icon="solar:home-2-linear"></iconify-icon> Beranda Toko</a>
+      <div class="smi on" data-tab="dash"><iconify-icon icon="solar:chart-2-bold"></iconify-icon> Dashboard Promosi</div>
+      <div class="smlbl">Promosi · Area 6</div>
+      <div class="smi" data-tab="ads"><iconify-icon icon="solar:graph-new-up-bold"></iconify-icon> NusaAds (CPC)</div>
+      <div class="smi" data-tab="vtoko"><iconify-icon icon="solar:ticket-sale-bold"></iconify-icon> Voucher Toko</div>
+      <div class="smi"><iconify-icon icon="solar:bolt-bold"></iconify-icon> Flash Sale</div>
+      <div class="smi"><iconify-icon icon="solar:fire-bold"></iconify-icon> Kampanye Tematik</div>
+      <div class="smi"><iconify-icon icon="solar:bell-bing-bold"></iconify-icon> Notifikasi Promosi</div>
+      <div class="smlbl">Lainnya</div>
+      <div class="smi"><iconify-icon icon="solar:box-linear"></iconify-icon> Produk</div>
+      <div class="smi"><iconify-icon icon="solar:bill-list-linear"></iconify-icon> Pesanan</div>
+      <div class="smi"><iconify-icon icon="solar:settings-linear"></iconify-icon> Pengaturan</div>
+    </div>
+    <div class="stip"><b><iconify-icon icon="solar:lightbulb-bolt-bold"></iconify-icon> Tips NusaAds</b> Naikkan bid CPC di jam 19.00–21.00 — conversion rate tertinggi minggu ini.</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="smain">
+
+    <!-- ====== TAB: DASHBOARD ====== -->
+    <div id="tab-dash">
+      <div class="smhead">
+        <h1>Dashboard Promosi</h1>
+        <div class="datebox"><iconify-icon icon="solar:calendar-bold"></iconify-icon> 1 – 14 Desember 2026</div>
+        <button class="primary-btn" onclick="switchTab('ads')"><iconify-icon icon="solar:add-circle-bold"></iconify-icon> Buat Kampanye</button>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="kl"><iconify-icon icon="solar:money-bag-bold"></iconify-icon> GMV DARI PROMOSI</div><div class="kv">Rp 2,84 M</div><div class="kd up"><iconify-icon icon="solar:alt-arrow-up-bold"></iconify-icon> 18,2% vs periode lalu</div></div>
+        <div class="kpi"><div class="kl"><iconify-icon icon="solar:ticket-sale-bold"></iconify-icon> ROI VOUCHER</div><div class="kv">3,2×</div><div class="kd up"><iconify-icon icon="solar:alt-arrow-up-bold"></iconify-icon> 0,4 — target ≥ 2,5×</div></div>
+        <div class="kpi"><div class="kl"><iconify-icon icon="solar:cursor-bold"></iconify-icon> CPC RATA-RATA NUSAADS</div><div class="kv">Rp 850</div><div class="kd up"><iconify-icon icon="solar:alt-arrow-down-bold"></iconify-icon> Rp 120 lebih efisien</div></div>
+        <div class="kpi"><div class="kl"><iconify-icon icon="solar:chart-square-bold"></iconify-icon> CONVERSION RATE</div><div class="kv">4,8%</div><div class="kd up"><iconify-icon icon="solar:alt-arrow-up-bold"></iconify-icon> 0,6 pt vs periode lalu</div></div>
+      </div>
+
+      <div class="srow">
+        <div class="panel chartp">
+          <h3>Performa GMV per Kampanye</h3>
+          <div style="font-size:11.5px; color:var(--text-3); margin-top:-10px;">Real-time · Dashboard Analitik Promosi (Metabase)</div>
+          <div class="bars">
+            <div class="bgroup"><div class="bpair"><div class="bar plan" style="height:55%"></div><div class="bar real" style="height:68%"></div></div><div class="bx">Flash Sale</div></div>
+            <div class="bgroup"><div class="bpair"><div class="bar plan" style="height:45%"></div><div class="bar real" style="height:58%"></div></div><div class="bx">Voucher</div></div>
+            <div class="bgroup"><div class="bpair"><div class="bar plan" style="height:70%"></div><div class="bar real" style="height:92%"></div></div><div class="bx">Harbolnas</div></div>
+            <div class="bgroup"><div class="bpair"><div class="bar plan" style="height:35%"></div><div class="bar real" style="height:42%"></div></div><div class="bx">NusaAds</div></div>
+            <div class="bgroup"><div class="bpair"><div class="bar plan" style="height:28%"></div><div class="bar real" style="height:24%"></div></div><div class="bx">Referral</div></div>
+            <div class="bgroup"><div class="bpair"><div class="bar plan" style="height:20%"></div><div class="bar real" style="height:30%"></div></div><div class="bx">Email Blast</div></div>
+          </div>
+          <div class="legend">
+            <span><span class="dot" style="background:#D9E2EC;"></span>Target</span>
+            <span><span class="dot" style="background:var(--green);"></span>Realisasi</span>
+          </div>
+        </div>
+
+        <div class="panel" style="flex:1;">
+          <h3>Voucher Terbaik</h3>
+          <div style="font-size:11.5px; color:var(--text-3); margin-top:-10px;">Berdasarkan ROI periode ini</div>
+          <div class="hlist" style="margin-top:10px;">
+            <div class="hrow"><div class="hic in"><iconify-icon icon="solar:tag-price-bold"></iconify-icon></div><div><div class="hname">Diskon 25% Harbolnas</div><div class="hdate">2.481 terpakai · kuota 78%</div></div><div class="hpts plus">ROI 4,1×</div></div>
+            <div class="hrow"><div class="hic in"><iconify-icon icon="solar:bolt-bold"></iconify-icon></div><div><div class="hname">Ekstra Flash Sale 15%</div><div class="hdate">1.864 terpakai · kuota 91%</div></div><div class="hpts plus">ROI 3,7×</div></div>
+            <div class="hrow"><div class="hic in"><iconify-icon icon="solar:scooter-bold"></iconify-icon></div><div><div class="hname">Gratis Ongkir Nasional</div><div class="hdate">3.102 terpakai · kuota 52%</div></div><div class="hpts plus">ROI 2,9×</div></div>
+            <div class="hrow"><div class="hic in"><iconify-icon icon="solar:wallet-money-bold"></iconify-icon></div><div><div class="hname">Cashback 10% UMKM</div><div class="hdate">927 terpakai · kuota 35%</div></div><div class="hpts plus">ROI 2,6×</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <div style="display:flex; align-items:center;">
+          <div>
+            <h3 style="margin-bottom:2px;">Kampanye NusaAds Aktif</h3>
+            <div style="font-size:11.5px; color:var(--text-3);">Sistem bidding Cost-per-Click — penempatan produk di posisi atas pencarian</div>
+          </div>
+          <button class="ghost-btn" style="margin-left:auto;" onclick="switchTab('ads')">Kelola NusaAds <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></button>
+        </div>
+        <table class="stable" id="dashCampTable"></table>
+      </div>
+    </div>
+
+    <!-- ====== TAB: NUSAADS ====== -->
+    <div id="tab-ads" style="display:none;">
+      <div class="smhead">
+        <h1>NusaAds — Iklan CPC</h1>
+        <div class="datebox"><iconify-icon icon="solar:wallet-bold"></iconify-icon> Saldo Iklan: Rp 4.250.000</div>
+      </div>
+
+      <div class="panel">
+        <h3><iconify-icon icon="solar:add-circle-bold" style="color:var(--green);"></iconify-icon> Buat Kampanye Baru</h3>
+        <div class="fform">
+          <div class="fgroup full"><label>Nama Kampanye</label><input id="cName" type="text" placeholder="cth: Kopi Gayo — Boost Akhir Tahun"></div>
+          <div class="fgroup"><label>Produk (akan tampil "Sponsored" di beranda)</label>
+            <select id="cProd"></select></div>
+          <div class="fgroup"><label>Penempatan</label>
+            <select id="cPlace"><option>Top Search</option><option>Rekomendasi Beranda</option><option>Halaman Kategori</option></select></div>
+          <div class="fgroup"><label>Bid CPC (Rp)</label><input id="cBid" type="number" placeholder="cth: 800" min="100"></div>
+          <div class="fgroup"><label>Anggaran Harian (Rp)</label><input id="cBudget" type="number" placeholder="cth: 200000" min="10000"></div>
+        </div>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button class="primary-btn" onclick="createCampaign()"><iconify-icon icon="solar:rocket-2-bold"></iconify-icon> Luncurkan Kampanye</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <h3>Semua Kampanye</h3>
+        <table class="stable" id="campTable"></table>
+      </div>
+    </div>
+
+    <!-- ====== TAB: VOUCHER TOKO ====== -->
+    <div id="tab-vtoko" style="display:none;">
+      <div class="smhead">
+        <h1>Voucher Toko</h1>
+        <div class="datebox"><iconify-icon icon="solar:ticket-sale-bold"></iconify-icon> <span id="vCount">…</span> voucher aktif</div>
+      </div>
+
+      <div class="panel">
+        <h3><iconify-icon icon="solar:add-circle-bold" style="color:var(--green);"></iconify-icon> Buat Voucher Toko (Add Voucher)</h3>
+        <div class="fform">
+          <div class="fgroup full"><label>Nama Voucher</label><input id="vName" type="text" placeholder="cth: Diskon Pelanggan Baru 20%"></div>
+          <div class="fgroup"><label>Tipe</label>
+            <select id="vType"><option>Diskon</option><option>Ongkir</option><option>Cashback</option></select></div>
+          <div class="fgroup"><label>Persen Potongan (%) — isi 0 jika potongan nominal</label><input id="vPercent" type="number" placeholder="cth: 20" min="0" max="100" value="0"></div>
+          <div class="fgroup"><label>Maks. Potongan / Nominal (Rp)</label><input id="vMax" type="number" placeholder="cth: 40000" min="1000"></div>
+          <div class="fgroup"><label>Min. Belanja (Rp)</label><input id="vMin" type="number" placeholder="cth: 100000" min="0"></div>
+          <div class="fgroup"><label>Kuota</label><input id="vQuota" type="number" placeholder="cth: 100" min="1"></div>
+        </div>
+        <p style="font-size:11.5px; color:var(--text-3); margin-top:10px;"><iconify-icon icon="solar:info-circle-bold"></iconify-icon> Voucher yang diterbitkan langsung tayang & bisa diklaim pembeli di <b>Beranda</b> dan halaman <b>Voucher</b>.</p>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button class="primary-btn" onclick="createShopVoucher()"><iconify-icon icon="solar:ticket-sale-bold"></iconify-icon> Terbitkan Voucher</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <h3>Voucher Toko Saya</h3>
+        <table class="stable" id="vtokoTable"></table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="assets/store.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  function switchTab(name) {
+    ["dash", "ads", "vtoko"].forEach(t => {
+      document.getElementById("tab-" + t).style.display = t === name ? "" : "none";
+    });
+    document.querySelectorAll(".smi[data-tab]").forEach(m => m.classList.toggle("on", m.dataset.tab === name));
+    window.scrollTo({ top: 0 });
+  }
+  document.querySelectorAll(".smi[data-tab]").forEach(m => m.addEventListener("click", () => switchTab(m.dataset.tab)));
+
+  function statusPill(s) {
+    const cls = s === "Aktif" ? "p-on" : s === "Dijeda" ? "p-pause" : "p-done";
+    return `<span class="pill ${cls}">${s}</span>`;
+  }
+
+  /* ---------- kampanye (CRUD ke SQLite via API) ---------- */
+  async function renderCampaigns() {
+    let list;
+    try { list = await NB.api("/api/campaigns"); }
+    catch (e) {
+      document.getElementById("dashCampTable").innerHTML = `<tr><td>⚠️ Terjadi kesalahan memuat data: ${e.message}</td></tr>`;
+      return;
+    }
+    const head = `<tr><th>Kampanye</th><th>Status</th><th class="num">Bid CPC</th><th class="num">Klik</th><th class="num">CTR</th><th class="num">Konversi</th><th class="num">CPA</th><th class="num">Biaya</th><th></th></tr>`;
+    document.getElementById("campTable").innerHTML = head + list.map(c => `
+      <tr>
+        <td><b>${c.name}</b></td><td>${statusPill(c.status)}</td>
+        <td class="num">${NB.fmtRp(c.bid)}</td><td class="num">${Number(c.klik).toLocaleString("id-ID")}</td>
+        <td class="num">${c.ctr}</td><td class="num">${c.konv}</td><td class="num">${c.cpa}</td><td class="num">${c.biaya}</td>
+        <td class="num">
+          ${c.status !== "Selesai" ? `<button class="linkbtn" onclick="toggleCampaign(${c.id})">${c.status === "Aktif" ? "Jeda" : "Aktifkan"}</button>` : ""}
+          <button class="linkbtn red" onclick="deleteCampaign(${c.id}, '${c.name.replace(/'/g, "\\'")}')">Hapus</button>
+        </td>
+      </tr>`).join("");
+    document.getElementById("dashCampTable").innerHTML = head.replace("<th></th>", "") + list.slice(0, 5).map(c => `
+      <tr><td><b>${c.name}</b></td><td>${statusPill(c.status)}</td>
+        <td class="num">${NB.fmtRp(c.bid)}</td><td class="num">${Number(c.klik).toLocaleString("id-ID")}</td>
+        <td class="num">${c.ctr}</td><td class="num">${c.konv}</td><td class="num">${c.cpa}</td><td class="num">${c.biaya}</td></tr>`).join("");
+  }
+
+  async function toggleCampaign(id) {
+    try { const r = await NB.api("/api/campaigns", "PATCH", { id }); NB.toast(r.message, r.status === "Aktif" ? "solar:play-circle-bold" : "solar:pause-circle-bold"); renderCampaigns(); }
+    catch (e) { NB.err(e); }
+  }
+  function deleteCampaign(id, name) {
+    NB.confirm("Hapus kampanye?", `Kampanye <b>${name}</b> akan dihapus permanen dari database beserta data performanya.`, async () => {
+      try { const r = await NB.api("/api/campaigns?id=" + id, "DELETE"); NB.toast(r.message, "solar:trash-bin-trash-bold"); renderCampaigns(); }
+      catch (e) { NB.err(e); }
+    }, "Ya, Hapus");
+  }
+  async function createCampaign() {
+    const name = document.getElementById("cName").value.trim();
+    const bid = parseInt(document.getElementById("cBid").value, 10);
+    const budget = parseInt(document.getElementById("cBudget").value, 10);
+    const placement = document.getElementById("cPlace").value;
+    const product_id = document.getElementById("cProd").value;
+    if (!name || !bid || !budget) { NB.toast("Lengkapi nama, bid CPC, dan anggaran dulu.", "solar:danger-triangle-bold", true); return; }
+    try {
+      const r = await NB.api("/api/campaigns", "POST", { name, bid, budget, placement, product_id });
+      NB.toast(r.message, "solar:rocket-2-bold");
+      ["cName", "cBid", "cBudget"].forEach(id => document.getElementById(id).value = "");
+      renderCampaigns();
+    } catch (e) { NB.err(e); }
+  }
+
+  async function fillProductSelect() {
+    try {
+      const products = await NB.api("/api/products");
+      document.getElementById("cProd").innerHTML =
+        products.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+    } catch (e) {}
+  }
+
+  /* ---------- voucher toko (CRUD ke SQLite via API) ---------- */
+  async function renderShopVouchers() {
+    let list;
+    try { list = await NB.api("/api/shop-vouchers"); } catch (e) { return; }
+    const head = `<tr><th>Voucher</th><th>Tipe</th><th>Nilai</th><th class="num">Min. Belanja</th><th class="num">Terpakai / Kuota</th><th>Status</th><th></th></tr>`;
+    document.getElementById("vtokoTable").innerHTML = head + list.map(v => `
+      <tr>
+        <td><b>${v.name}</b></td><td>${v.vtype}</td><td>${v.value}</td>
+        <td class="num">${v.min_label}</td><td class="num">${v.used} / ${v.quota}</td>
+        <td>${statusPill(v.status)}</td>
+        <td class="num"><button class="linkbtn red" onclick="deleteShopVoucher(${v.id}, '${v.name.replace(/'/g, "\\'")}')">Hapus</button></td>
+      </tr>`).join("");
+    document.getElementById("vCount").textContent = list.filter(v => v.status === "Aktif").length;
+  }
+  async function createShopVoucher() {
+    const name = document.getElementById("vName").value.trim();
+    const vtype = document.getElementById("vType").value;
+    const percent = parseInt(document.getElementById("vPercent").value, 10) || 0;
+    const maxRp = parseInt(document.getElementById("vMax").value, 10) || 0;
+    const min = parseInt(document.getElementById("vMin").value, 10) || 0;
+    const quota = parseInt(document.getElementById("vQuota").value, 10);
+    if (!name || !maxRp || !quota) { NB.toast("Lengkapi nama, nilai potongan (Rp), dan kuota dulu.", "solar:danger-triangle-bold", true); return; }
+    try {
+      const r = await NB.api("/api/shop-vouchers", "POST", { name, vtype, percent, maxRp, min, quota });
+      NB.toast(r.message, "solar:ticket-sale-bold");
+      ["vName", "vPercent", "vMax", "vMin", "vQuota"].forEach(id => document.getElementById(id).value = "");
+      renderShopVouchers();
+    } catch (e) { NB.err(e); }
+  }
+  function deleteShopVoucher(id, name) {
+    NB.confirm("Hapus voucher?", `Voucher <b>${name}</b> akan dinonaktifkan dan dihapus dari toko.`, async () => {
+      try { const r = await NB.api("/api/shop-vouchers?id=" + id, "DELETE"); NB.toast(r.message, "solar:trash-bin-trash-bold"); renderShopVouchers(); }
+      catch (e) { NB.err(e); }
+    }, "Ya, Hapus");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => { renderCampaigns(); renderShopVouchers(); fillProductSelect(); });
+</script>
+</body>
+</html>

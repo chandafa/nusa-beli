@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusaBeli — Marketplace UMKM Nasional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="minibar"><div class="minibar-in">
+  <a href="#">Download Aplikasi NusaBeli</a><a href="#">Tentang</a><a href="seller.html">Mulai Berjualan</a>
+  <div class="right"><a href="voucher.html">Promo</a><a href="#">Bantuan</a></div>
+</div></div>
+
+<div class="header">
+  <div class="header-in">
+    <a class="brand" href="index.html">Nusa<span>Beli</span></a>
+    <button class="cat-btn"><iconify-icon icon="solar:widget-5-linear"></iconify-icon> Kategori</button>
+    <div class="searchbox">
+      <input id="searchInput" type="text" placeholder="Cari kopi gayo, batik, madu sumbawa…">
+      <button class="go"><iconify-icon icon="solar:magnifer-linear"></iconify-icon></button>
+    </div>
+    <div class="hicons">
+      <a class="hicon" href="cart.html" title="Keranjang"><iconify-icon icon="solar:cart-large-2-linear"></iconify-icon><span class="hbadge" id="cartBadge" style="display:none;">0</span></a>
+      <div class="bellwrap">
+        <button class="hicon" id="bellBtn" title="Notifikasi Promosi"><iconify-icon icon="solar:bell-linear"></iconify-icon><span class="hbadge">4</span></button>
+        <div class="belldrop" id="bellDrop">
+          <div class="bh">Notifikasi Promosi <a href="#">Tandai dibaca</a></div>
+          <div id="bellList"></div>
+        </div>
+      </div>
+      <div class="hdivider"></div>
+      <a class="userchip" href="poin.html" title="NusaPoints & Referral">
+        <div class="uavatar">CK</div>
+        <div><div class="uname">Candra K.</div><div class="upoints"><iconify-icon icon="solar:star-bold"></iconify-icon> <span id="pointsChip">… Poin</span></div></div>
+      </a>
+    </div>
+  </div>
+  <div class="quicklinks">
+    <a href="#flash" class="hot">⚡ Flash Sale</a><a href="voucher.html">Voucher</a><a href="poin.html">NusaPoints</a><a href="cart.html">Keranjang</a><a href="#">Harbolnas 12.12</a><a href="#">UMKM Pilihan</a><a href="seller.html">Seller Center</a>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- HERO CAROUSEL (Kampanye Tematik) -->
+  <div class="carousel">
+    <div class="slide s1 on">
+      <div>
+        <div class="kick">Kampanye Tematik · 12–14 Desember</div>
+        <h1>Harbolnas 12.12<br>Diskon s.d. 90%</h1>
+        <p>Belanja produk UMKM nusantara dengan voucher eksklusif, cashback NusaPoints, dan gratis ongkir se-Indonesia.</p>
+        <a class="cta" href="voucher.html">Klaim Vouchernya <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+      </div>
+    </div>
+    <div class="slide s2">
+      <div>
+        <div class="kick">Khusus Pengguna Baru</div>
+        <h1>Gratis Ongkir<br>se-Indonesia 🇮🇩</h1>
+        <p>Tanpa minimum belanja untuk transaksi pertamamu. Dukung 50.000+ UMKM binaan dari Sabang sampai Merauke.</p>
+        <a class="cta" href="voucher.html">Ambil Sekarang <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+      </div>
+    </div>
+    <div class="slide s3">
+      <div>
+        <div class="kick">NusaPoints · Loyalty Program</div>
+        <h1>Poin 2× Lipat<br>Akhir Tahun</h1>
+        <p>Setiap belanja dapat poin dobel. Tukar dengan voucher diskon, gratis ongkir, dan cashback menarik.</p>
+        <a class="cta" href="poin.html">Lihat Poinku <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+      </div>
+    </div>
+    <button class="car-arrow car-prev"><iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon></button>
+    <button class="car-arrow car-next"><iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon></button>
+    <div class="car-dots"><div class="cdot on"></div><div class="cdot"></div><div class="cdot"></div></div>
+  </div>
+
+  <!-- AKSES CEPAT -->
+  <div class="cats">
+    <a class="cat" href="voucher.html"><div class="ci"><iconify-icon icon="solar:ticket-sale-bold"></iconify-icon></div><div class="ct">Voucher</div></a>
+    <a class="cat" href="#flash"><div class="ci"><iconify-icon icon="solar:bolt-bold"></iconify-icon></div><div class="ct">Flash Sale</div></a>
+    <a class="cat" href="poin.html"><div class="ci"><iconify-icon icon="solar:star-bold"></iconify-icon></div><div class="ct">NusaPoints</div></a>
+    <a class="cat" href="poin.html"><div class="ci"><iconify-icon icon="solar:users-group-rounded-bold"></iconify-icon></div><div class="ct">Referral</div></a>
+    <a class="cat" href="cart.html"><div class="ci"><iconify-icon icon="solar:cart-check-bold"></iconify-icon></div><div class="ct">Keranjang</div></a>
+    <a class="cat" href="#"><div class="ci"><iconify-icon icon="solar:fire-bold"></iconify-icon></div><div class="ct">Harbolnas</div></a>
+    <a class="cat" href="#"><div class="ci"><iconify-icon icon="solar:shop-bold"></iconify-icon></div><div class="ct">UMKM Pilihan</div></a>
+    <a class="cat" href="seller.html"><div class="ci"><iconify-icon icon="solar:graph-new-up-bold"></iconify-icon></div><div class="ct">NusaAds</div></a>
+  </div>
+
+  <!-- FLASH SALE -->
+  <div class="sec" id="flash">
+    <div class="sec-head">
+      <h2><iconify-icon icon="solar:bolt-bold" style="color:var(--red);"></iconify-icon> Flash Sale</h2>
+      <span class="fs-label">Berakhir dalam</span>
+      <div class="countdown" data-count></div>
+      <span class="vexp ok" title="Antrian virtual berbasis Redis menahan lonjakan traffic hingga 10× saat flash sale (sesuai RFP Area 6)"><iconify-icon icon="solar:shield-check-bold"></iconify-icon> Antrian virtual aktif — sistem stabil</span>
+      <a class="seeall" href="#">Lihat Semua</a>
+    </div>
+    <div class="pgrid" id="flashGrid"><div class="empty">Memuat produk…</div></div>
+  </div>
+
+  <!-- VOUCHER STRIP -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2><iconify-icon icon="solar:ticket-sale-bold" style="color:var(--green);"></iconify-icon> Voucher Untukmu</h2>
+      <a class="seeall" href="voucher.html">Semua Voucher</a>
+    </div>
+    <div class="vstrip" id="voucherStrip"></div>
+  </div>
+
+  <!-- PRODUK -->
+  <div class="sec">
+    <div class="sec-head">
+      <h2><iconify-icon icon="solar:heart-bold" style="color:var(--red);"></iconify-icon> Pilihan Untukmu</h2>
+      <a class="seeall" href="#">Lihat Semua</a>
+    </div>
+    <div class="pgrid six" id="productGrid"><div class="empty">Memuat produk…</div></div>
+  </div>
+
+  <!-- LOYALTY BANNER -->
+  <div class="loyal">
+    <div>
+      <div class="lp"><iconify-icon icon="solar:star-bold"></iconify-icon> <span id="pointsBig">…</span></div>
+      <div class="ll">NusaPoints kamu</div>
+    </div>
+    <div>
+      <h3>Tukar Poin, Ajak Teman, Dapat Komisi!</h3>
+      <p>Tukarkan NusaPoints dengan voucher belanja, atau bagikan kode referral-mu — dapatkan 500 poin + komisi Rp 20.000 untuk setiap teman yang bergabung.</p>
+    </div>
+    <a class="cta" href="poin.html">Lihat NusaPoints <iconify-icon icon="solar:arrow-right-linear"></iconify-icon></a>
+  </div>
+</div>
+
+<div class="footer"><div class="footer-in">
+  <div class="fcols">
+    <div style="flex:1;">
+      <div class="fbrand">Nusa<span>Beli</span></div>
+      <div class="fnote">Platform Marketplace UMKM Nasional — menghubungkan 50.000+ UMKM nusantara dengan jutaan pembeli di seluruh Indonesia.</div>
+      <div class="fpay"><span class="fchip">BCA</span><span class="fchip">BRI</span><span class="fchip">Mandiri</span><span class="fchip">QRIS</span><span class="fchip">GoPay</span><span class="fchip">OVO</span><span class="fchip">DANA</span><span class="fchip">COD</span></div>
+    </div>
+    <div class="fcol"><h5>Promo</h5><a href="#flash">Flash Sale</a><a href="voucher.html">Voucher</a><a href="#">Harbolnas 12.12</a><a href="#">Kampanye UMKM</a></div>
+    <div class="fcol"><h5>NusaPoints</h5><a href="poin.html">Cara Dapat Poin</a><a href="poin.html">Tukar Poin</a><a href="poin.html">Program Referral</a></div>
+    <div class="fcol"><h5>Seller</h5><a href="seller.html">NusaAds</a><a href="seller.html">Seller Center</a><a href="#">Pusat Edukasi</a></div>
+    <div class="fcol"><h5>Bantuan & Data</h5><a href="#">Pusat Bantuan</a><a href="#" onclick="NB.exportData(); return false;">💾 Cadangkan Data</a><a href="#" onclick="NB.importData(); return false;">📂 Pulihkan Data</a><a href="#" onclick="NB.resetDemo(); return false;">Reset Data Demo</a></div>
+  </div>
+  <div class="fcopy"><span>© 2026 NusaBeli — Area 6: Promotion, Voucher & Loyalty Program System</span><span>Prototype UI/UX · Kelompok 5 Kelas C</span></div>
+</div></div>
+
+<script src="assets/store.js"></script>
+<script src="assets/app.js"></script>
+<script>
+  async function renderHome() {
+    try {
+      const [products, vouchers, boot] = await Promise.all([
+        NB.api("/api/products"), NB.api("/api/vouchers"), NB.api("/api/bootstrap"),
+      ]);
+      document.getElementById("flashGrid").innerHTML =
+        products.filter(p => p.flash).map(productCardHTML).join("");
+      document.getElementById("productGrid").innerHTML =
+        products.filter(p => !p.flash).map(productCardHTML).join("");
+      // voucher terbaru buatan seller tampil paling depan di beranda
+      const sellerNew = vouchers.filter(v => String(v.id).startsWith("sv") && v.status !== "used").reverse();
+      const base = vouchers.filter(v => ["v1", "v2", "v3"].includes(v.id));
+      document.getElementById("voucherStrip").innerHTML =
+        [...sellerNew, ...base].slice(0, 3).map(voucherCardHTML).join("");
+      document.getElementById("pointsBig").textContent = NB.fmtPts(boot.user.points);
+    } catch (e) {
+      document.getElementById("flashGrid").innerHTML =
+        `<div class="empty" style="grid-column:1/-1;">⚠️ Terjadi kesalahan memuat data: ${e.message}</div>`;
+    }
+  }
+  document.addEventListener("DOMContentLoaded", renderHome);
+</script>
+</body>
+</html>
