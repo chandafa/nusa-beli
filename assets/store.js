@@ -77,6 +77,13 @@ const Store = (() => {
         { icon: "solar:wallet-money-bold",        "title": "Cashback 1.250 poin sudah masuk",               time_label: "Kemarin · Email (SendGrid)" },
         { icon: "solar:users-group-rounded-bold", "title": "Budi S. memakai kode referral-mu 🎉",           time_label: "2 hari lalu" },
       ],
+      theme_campaigns: [
+        { id: 1, name: "Harbolnas 12.12",        period: "12–14 Des 2026",      status: "Aktif",       desc: "Diskon s.d. 90% + voucher eksklusif & gratis ongkir nasional", joined: 1 },
+        { id: 2, name: "Kampanye UMKM Lokal",    period: "Sepanjang Des 2026",  status: "Aktif",       desc: "Sorotan produk UMKM pilihan dari Sabang sampai Merauke",       joined: 1 },
+        { id: 3, name: "Lebaran Sale",           period: "Maret 2027",          status: "Akan Datang", desc: "Kampanye besar Ramadan & Idul Fitri",                          joined: 0 },
+        { id: 4, name: "Hari Batik Nasional",    period: "2 Okt 2026",          status: "Berakhir",    desc: "Promo produk batik & wastra nusantara",                        joined: 0 },
+      ],
+      next_theme_id: 5,
     };
   }
 
@@ -87,11 +94,20 @@ const Store = (() => {
     return d && d.version === 3 && Array.isArray(d.products) && Array.isArray(d.vouchers) && d.user;
   }
 
+  /* lengkapi field baru untuk data lama (kompatibilitas mundur tanpa hapus data) */
+  function ensureShape() {
+    const s = seed();
+    if (!Array.isArray(db.theme_campaigns)) db.theme_campaigns = s.theme_campaigns;
+    if (typeof db.next_theme_id !== "number")
+      db.next_theme_id = db.theme_campaigns.reduce((m, c) => Math.max(m, c.id), 0) + 1;
+    if (!Array.isArray(db.notifications)) db.notifications = s.notifications;
+  }
+
   function load() {
     for (const k of [KEY, BACKUP]) {
       try {
         const d = JSON.parse(localStorage.getItem(k));
-        if (valid(d)) { db = d; if (k === BACKUP) persist(); return; }
+        if (valid(d)) { db = d; ensureShape(); if (k === BACKUP) persist(); return; }
       } catch (e) { /* lanjut ke cadangan */ }
     }
     db = seed();
@@ -372,6 +388,92 @@ const Store = (() => {
       db.shop_vouchers = db.shop_vouchers.filter(v => v.id !== Number(id));
       persist();
       return { ok: true, message: "Voucher toko dihapus." };
+    },
+
+    /* ---------- seller: Flash Sale → tayang di Beranda pembeli ---------- */
+    flashGet() {
+      return db.products.filter(p => p.flash).map(p => ({
+        ...p,
+        left: Math.max(0, p.quota - p.quota_used),
+        pct: p.quota ? Math.round(p.quota_used / p.quota * 100) : 0,
+      }));
+    },
+
+    flashAdd({ product_id, price, quota }) {
+      const p = db.products.find(p => p.id === Number(product_id));
+      if (!p) throw err("Produk tidak ditemukan");
+      if (p.flash) throw err("Produk ini sudah ada di Flash Sale");
+      price = Number(price) || 0; quota = Number(quota) || 0;
+      if (!price || !quota) throw err("Lengkapi harga flash & kuota");
+      if (price >= p.price) throw err(`Harga flash harus di bawah harga normal (${fmtRp(p.price)})`);
+      p.orig_price = (p.orig_price && p.orig_price > price) ? p.orig_price : p.price;
+      p.price = price; p.flash = 1; p.quota = quota; p.quota_used = 0;
+      persist();
+      return { ok: true, message: `“${p.name}” masuk Flash Sale & langsung tayang di Beranda ⚡` };
+    },
+
+    flashUpdate({ id, quota }) {
+      const p = db.products.find(p => p.id === Number(id));
+      if (!p || !p.flash) throw err("Produk Flash Sale tidak ditemukan");
+      quota = Number(quota) || 0;
+      if (quota < p.quota_used) throw err(`Kuota tak boleh di bawah yang sudah terjual (${p.quota_used})`);
+      p.quota = quota;
+      persist();
+      return { ok: true, message: "Kuota Flash Sale diperbarui." };
+    },
+
+    flashRemove(id) {
+      const p = db.products.find(p => p.id === Number(id));
+      if (p) {
+        if (p.orig_price) { p.price = p.orig_price; p.orig_price = 0; }
+        p.flash = 0; p.quota = 0; p.quota_used = 0;
+      }
+      persist();
+      return { ok: true, message: "Produk dikeluarkan dari Flash Sale." };
+    },
+
+    /* ---------- seller: Kampanye Tematik ---------- */
+    themesGet() { return [...db.theme_campaigns].sort((a, b) => b.id - a.id); },
+
+    themeToggle({ id }) {
+      const c = db.theme_campaigns.find(c => c.id === Number(id));
+      if (!c) throw err("Kampanye tidak ditemukan");
+      c.joined = c.joined ? 0 : 1;
+      persist();
+      return { ok: true, joined: c.joined, message: `Toko ${c.joined ? "terdaftar ke" : "keluar dari"} kampanye “${c.name}”.` };
+    },
+
+    themeCreate({ name, period, desc }) {
+      if (!name) throw err("Nama kampanye wajib diisi");
+      db.theme_campaigns.push({ id: db.next_theme_id++, name, period: period || "—", status: "Aktif", desc: desc || "", joined: 1 });
+      db.notifications.unshift({ icon: "solar:fire-bold", title: `Kampanye “${name}” dimulai — cek promonya!`, time_label: "Baru saja · In-app banner" });
+      persist();
+      return { ok: true, message: `Kampanye tematik “${name}” dibuat & dipublikasikan ke pembeli 🔥` };
+    },
+
+    themeDelete(id) {
+      db.theme_campaigns = db.theme_campaigns.filter(c => c.id !== Number(id));
+      persist();
+      return { ok: true, message: "Kampanye tematik dihapus." };
+    },
+
+    /* ---------- seller: Notifikasi Promosi → tampil di lonceng pembeli ---------- */
+    notifsGet() { return db.notifications.map((n, idx) => ({ ...n, idx })); },
+
+    notifCreate({ title, channel }) {
+      if (!title) throw err("Isi pesan notifikasi dulu");
+      const ch = channel || "In-app banner";
+      const iconMap = { "In-app banner": "solar:bell-bing-bold", "Push notification": "solar:smartphone-bold", "Email blast": "solar:letter-bold" };
+      db.notifications.unshift({ icon: iconMap[ch] || "solar:bell-bing-bold", title, time_label: `Baru saja · ${ch}` });
+      persist();
+      return { ok: true, message: `Notifikasi promosi terkirim ke pembeli via ${ch} 🔔` };
+    },
+
+    notifDelete(idx) {
+      idx = Number(idx);
+      if (idx >= 0 && idx < db.notifications.length) db.notifications.splice(idx, 1);
+      persist();
+      return { ok: true, message: "Notifikasi dihapus." };
     },
 
     /* ---------- utilitas data ---------- */

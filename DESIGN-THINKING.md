@@ -108,4 +108,40 @@ marketplace sungguhan.
 
 ---
 
+## Iterasi 4 — Kelengkapan Fitur Area 6 di Seller Center & Desain Responsif
+
+**Empathize** — Saat memakai Seller Center di layar kecil, ditemukan dua masalah:
+(1) tiga menu sidebar yang merupakan fitur inti Area 6 menurut RFP/Final Report —
+**Flash Sale**, **Kampanye Tematik**, dan **Notifikasi Promosi** — belum bisa diklik
+(hanya Dashboard, NusaAds, dan Voucher Toko yang berfungsi); (2) tata letak dibangun
+untuk desktop (`min-width: 1200px`) sehingga berantakan di ponsel.
+
+**Define** — (1) Cakupan seller-side Area 6 belum lengkap: fitur #2 (Flash Sale),
+#3 (Kampanye Tematik), dan #6 (Notifikasi Promosi) belum punya antarmuka pengelolaan,
+padahal tercantum sebagai Functional Requirements; menu di luar Area 6 (Produk, Pesanan,
+Pengaturan — milik Area 1/3) tampak rusak karena diam saja saat diklik. (2) Situs tidak
+memenuhi syarat non-fungsional "Web responsif pada browser desktop & mobile".
+
+**Ideate** — (1) Tiga menu Area 6 dijadikan tab fungsional penuh dengan CRUD ke
+localStorage dan **terintegrasi ke sisi pembeli**: produk Flash Sale tayang di Beranda
+(countdown + bar kuota), kampanye tematik baru mengirim notifikasi, dan notifikasi promosi
+langsung muncul di lonceng pembeli di seluruh halaman. Menu di luar Area 6 diberi keterangan
+jujur ("ditangani Area 1/3 — di luar lingkup Area 6") alih-alih diam. (2) Ditambahkan
+**lapisan CSS responsif** (media query bertingkat) tanpa mengubah tampilan desktop: grid
+produk/voucher/KPI menyesuaikan jumlah kolom, sidebar seller menjadi bar atas yang dapat
+digeser, header dirapikan (logo kiri — ikon kanan, pencarian pindah baris), banner carousel
+diperkecil agar tidak menumpuk, dan dropdown notifikasi ditambatkan ke viewport agar tidak
+keluar layar.
+
+**Sinkronisasi data** — Ditambahkan pendengar event `storage` sehingga tab Beranda/halaman
+lain yang terbuka otomatis memuat ulang saat data diubah dari Seller Center, memastikan
+tampilan pembeli selalu menyesuaikan data terbaru. Alur checkout juga dilengkapi pemilihan
+**metode pembayaran** sebelum struk "Pembayaran Berhasil".
+
+**Prototype + Uji** — Seluruh berkas JavaScript lulus pemeriksaan sintaks; enam tab Seller
+Center berfungsi, data seller→pembeli tersinkron, dan tata letak rapi dari desktop hingga
+ponsel kecil.
+
+---
+
 *Kelompok 5 — Kelas C · Praktikum Manajemen Proyek · Teknik Informatika Unpas · 2026*

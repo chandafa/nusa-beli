@@ -54,6 +54,27 @@
   .ordcard { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
   .ordhead { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--text-2); font-weight: 600; }
   .orditems { font-size: 12.5px; color: var(--text-2); margin-top: 8px; line-height: 1.6; }
+
+  /* metode pembayaran (popup) */
+  .paylist { display: grid; gap: 9px; margin-top: 4px; }
+  .payopt { display: flex; align-items: center; gap: 12px; padding: 11px 13px; border: 1.6px solid var(--border); border-radius: 11px; cursor: pointer; transition: all .12s; }
+  .payopt:hover { border-color: var(--green); }
+  .payopt.sel { border-color: var(--green); background: var(--green-soft); }
+  .payopt .pmi { width: 38px; height: 38px; border-radius: 9px; background: var(--bg-2); color: var(--green); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .payopt .pmn { font-size: 13.5px; font-weight: 800; }
+  .payopt .pmd { font-size: 11.5px; color: var(--text-2); margin-top: 1px; }
+  .payopt input { margin-left: auto; accent-color: var(--green); }
+
+  /* responsif: keranjang + ringkasan menumpuk di layar kecil */
+  @media (max-width: 900px) {
+    .cartwrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .stepper { flex-direction: column; }
+    .stp { border-right: none; border-bottom: 1px solid var(--border); }
+    .stp:last-child { border-bottom: none; }
+    .cimg { width: 64px; height: 64px; }
+  }
 </style>
 </head>
 <body>
@@ -210,7 +231,7 @@
       ${pv.ship_discount ? `<div class="sumrow disc"><span>Potongan ongkir</span><span>− ${NB.fmtRp(pv.ship_discount)}</span></div>` : ""}
       ${pv.cashback_rp ? `<div class="sumrow disc"><span>Cashback (masuk poin)</span><span>+ ${NB.fmtPts(pv.cashback_points)} poin</span></div>` : ""}
       <div class="sumtotal"><span>Total Bayar</span><span style="color:var(--green-dark);">${NB.fmtRp(pv.grand)}</span></div>
-      <button class="paybtn" ${hasItems ? "" : "disabled"} onclick="doCheckout()">
+      <button class="paybtn" ${hasItems ? "" : "disabled"} onclick="openPayment()">
         <iconify-icon icon="solar:card-send-bold"></iconify-icon> Bayar Sekarang
       </button>
       <div class="ptsnote">⭐ Kamu akan dapat <b>${NB.fmtPts(pv.points_earned + (pv.cashback_points || 0))} NusaPoints</b> dari transaksi ini</div>`;
@@ -230,7 +251,63 @@
     try { await NB.api("/api/cart?id=" + id, "DELETE"); NB.toast("Barang dihapus dari keranjang.", "solar:trash-bin-trash-bold"); renderCart(); } catch (e) { NB.err(e); }
   }
 
-  async function doCheckout() {
+  /* metode pembayaran tersedia (selaras dengan logo di footer) */
+  const PAY_METHODS = [
+    { id: "QRIS",                     name: "QRIS",                    desc: "Scan & bayar dari semua e-wallet / m-banking", icon: "solar:qr-code-bold" },
+    { id: "GoPay",                    name: "GoPay",                   desc: "Saldo e-wallet GoPay",                          icon: "solar:wallet-money-bold" },
+    { id: "OVO",                      name: "OVO",                     desc: "Saldo e-wallet OVO",                            icon: "solar:wallet-money-bold" },
+    { id: "DANA",                     name: "DANA",                    desc: "Saldo e-wallet DANA",                           icon: "solar:wallet-money-bold" },
+    { id: "BCA Virtual Account",      name: "BCA Virtual Account",     desc: "Transfer bank BCA",                             icon: "solar:card-bold" },
+    { id: "Mandiri Virtual Account",  name: "Mandiri Virtual Account", desc: "Transfer bank Mandiri",                         icon: "solar:card-bold" },
+    { id: "Bayar di Tempat (COD)",    name: "Bayar di Tempat (COD)",   desc: "Bayar tunai saat barang tiba",                  icon: "solar:hand-money-bold" },
+  ];
+
+  /* langkah 1: pilih metode pembayaran dulu, baru proses checkout */
+  async function openPayment() {
+    let pv;
+    try { pv = await NB.api("/api/checkout/preview", "POST", { voucher_id: selectedVoucher }); }
+    catch (e) { pv = await NB.api("/api/checkout/preview", "POST", {}); }
+    if (!(pv.subtotal > 0)) { NB.toast("Keranjang masih kosong — pilih barang dulu.", "solar:danger-triangle-bold", true); return; }
+
+    let chosen = null;
+    const ov = document.createElement("div");
+    ov.className = "overlay open";
+    ov.innerHTML = `<div class="modal">
+      <h3><iconify-icon icon="solar:wallet-bold" style="color:var(--green); font-size:22px;"></iconify-icon> Pilih Metode Pembayaran</h3>
+      <div class="mbody">
+        <div style="display:flex; justify-content:space-between; font-weight:800; color:var(--text); margin-bottom:12px;">
+          <span>Total Bayar</span><span style="color:var(--green-dark);">${NB.fmtRp(pv.grand)}</span>
+        </div>
+        <div class="paylist">
+          ${PAY_METHODS.map(m => `
+            <label class="payopt" data-id="${m.id}">
+              <div class="pmi"><iconify-icon icon="${m.icon}"></iconify-icon></div>
+              <div><div class="pmn">${m.name}</div><div class="pmd">${m.desc}</div></div>
+              <input type="radio" name="pay">
+            </label>`).join("")}
+        </div>
+      </div>
+      <div class="macts"><button class="mbtn no">Batal</button><button class="mbtn go" disabled>Bayar Sekarang</button></div>
+    </div>`;
+    const payBtn = ov.querySelector(".go");
+    ov.querySelectorAll(".payopt").forEach(opt => {
+      opt.addEventListener("click", e => {
+        e.preventDefault();
+        chosen = opt.dataset.id;
+        ov.querySelectorAll(".payopt").forEach(o => o.classList.remove("sel"));
+        opt.classList.add("sel");
+        const radio = opt.querySelector("input"); if (radio) radio.checked = true;
+        payBtn.disabled = false;
+      });
+    });
+    ov.querySelector(".no").onclick = () => ov.remove();
+    ov.addEventListener("click", e => { if (e.target === ov) ov.remove(); });
+    payBtn.onclick = () => { if (!chosen) return; ov.remove(); doCheckout(chosen); };
+    document.body.appendChild(ov);
+  }
+
+  /* langkah 2: proses pembayaran dengan metode terpilih → struk berhasil */
+  async function doCheckout(method) {
     try {
       const r = await NB.api("/api/checkout", "POST", { voucher_id: selectedVoucher });
       const o = r.order;
@@ -238,6 +315,7 @@
       NB.modalInfo("Pembayaran Berhasil! 🎉", `
         <div style="line-height:2;">
           Nomor pesanan: <b>#${o.code}</b><br>
+          ${method ? `Metode pembayaran: <b>${method}</b><br>` : ""}
           Subtotal: <b>${NB.fmtRp(o.subtotal)}</b><br>
           ${o.discount ? `Diskon voucher: <b style="color:var(--green-dark);">− ${NB.fmtRp(o.discount)}</b><br>` : ""}
           Ongkir: <b>${NB.fmtRp(o.shipping)}</b>${o.ship_discount ? ` <b style="color:var(--green-dark);">(− ${NB.fmtRp(o.ship_discount)})</b>` : ""}<br>

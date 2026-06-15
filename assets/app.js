@@ -30,6 +30,17 @@ const NB = {
       case "GET /api/shop-vouchers":     return A.shopVouchersGet();
       case "POST /api/shop-vouchers":    return A.shopVoucherCreate(body);
       case "DELETE /api/shop-vouchers":  return A.shopVoucherDelete(qid);
+      case "GET /api/flash":             return A.flashGet();
+      case "POST /api/flash":            return A.flashAdd(body);
+      case "PATCH /api/flash":           return A.flashUpdate(body);
+      case "DELETE /api/flash":          return A.flashRemove(qid);
+      case "GET /api/themes":            return A.themesGet();
+      case "POST /api/themes":           return A.themeCreate(body);
+      case "PATCH /api/themes":          return A.themeToggle(body);
+      case "DELETE /api/themes":         return A.themeDelete(qid);
+      case "GET /api/notifs":            return A.notifsGet();
+      case "POST /api/notifs":           return A.notifCreate(body);
+      case "DELETE /api/notifs":         return A.notifDelete(qid);
       case "POST /api/reset":            return A.reset();
       default: throw new Error("Endpoint tidak dikenal: " + method + " " + p);
     }
@@ -82,8 +93,24 @@ const NB = {
       if (bd) bd.innerHTML = b.notifications.map(n => `
         <div class="bnotif"><div class="bi"><iconify-icon icon="${n.icon}"></iconify-icon></div>
         <div><div class="bt">${n.title}</div><div class="bd">${n.time_label}</div></div></div>`).join("");
+      this.applyNotifRead();
       return b;
     } catch (e) { /* server belum jalan — halaman statis tetap tampil */ }
+  },
+
+  /* ---------- notifikasi: tandai dibaca (persisten antar halaman) ---------- */
+  NOTIF_READ_KEY: "nb6_notif_read",
+  applyNotifRead() {
+    let read = false;
+    try { read = localStorage.getItem(this.NOTIF_READ_KEY) === "1"; } catch (e) {}
+    const badge = document.querySelector("#bellBtn .hbadge");
+    if (badge) badge.style.display = read ? "none" : "flex";
+    if (read) document.querySelectorAll("#bellList .bnotif").forEach(n => n.classList.add("read"));
+  },
+  markNotifRead() {
+    try { localStorage.setItem(this.NOTIF_READ_KEY, "1"); } catch (e) {}
+    this.applyNotifRead();
+    this.toast("Semua notifikasi ditandai sudah dibaca.", "solar:check-read-linear");
   },
 
   /* ---------- UI: toast & modal ---------- */
@@ -185,7 +212,7 @@ const NB = {
 
   async resetDemo() {
     this.confirm("Reset data demo?", "Semua data (keranjang, voucher diklaim, pesanan, poin, kampanye) kembali ke kondisi awal.", async () => {
-      try { const r = await this.api("/api/reset", "POST", {}); this.toast(r.message); setTimeout(() => location.reload(), 700); }
+      try { const r = await this.api("/api/reset", "POST", {}); try { localStorage.removeItem(this.NOTIF_READ_KEY); } catch (e) {} this.toast(r.message); setTimeout(() => location.reload(), 700); }
       catch (e) { this.err(e); }
     }, "Ya, Reset");
   },
@@ -230,6 +257,8 @@ const NB = {
     if (!btn || !drop) return;
     btn.addEventListener("click", e => { e.stopPropagation(); drop.classList.toggle("open"); });
     document.addEventListener("click", e => { if (!drop.contains(e.target)) drop.classList.remove("open"); });
+    const markLink = drop.querySelector(".bh a");
+    if (markLink) markLink.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); this.markNotifRead(); });
   },
 
   search() {
@@ -307,3 +336,18 @@ function voucherCardHTML(v) {
 }
 
 document.addEventListener("DOMContentLoaded", () => NB.init());
+
+/* ---------- sinkronisasi antar-tab ----------
+   Bila data diubah dari tab lain (mis. tambah/hapus voucher atau kampanye di
+   Seller Center), tab Beranda/halaman lain yang terbuka otomatis memuat ulang
+   agar tampilannya selalu menyesuaikan data terbaru. */
+(() => {
+  let syncing = false;
+  window.addEventListener("storage", e => {
+    if (syncing) return;
+    if (e.key === "nb6_db_v3" || e.key === "nb6_db_v3_backup") {
+      syncing = true;
+      location.reload();
+    }
+  });
+})();

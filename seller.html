@@ -23,13 +23,13 @@
       <div class="smlbl">Promosi · Area 6</div>
       <div class="smi" data-tab="ads"><iconify-icon icon="solar:graph-new-up-bold"></iconify-icon> NusaAds (CPC)</div>
       <div class="smi" data-tab="vtoko"><iconify-icon icon="solar:ticket-sale-bold"></iconify-icon> Voucher Toko</div>
-      <div class="smi"><iconify-icon icon="solar:bolt-bold"></iconify-icon> Flash Sale</div>
-      <div class="smi"><iconify-icon icon="solar:fire-bold"></iconify-icon> Kampanye Tematik</div>
-      <div class="smi"><iconify-icon icon="solar:bell-bing-bold"></iconify-icon> Notifikasi Promosi</div>
-      <div class="smlbl">Lainnya</div>
-      <div class="smi"><iconify-icon icon="solar:box-linear"></iconify-icon> Produk</div>
-      <div class="smi"><iconify-icon icon="solar:bill-list-linear"></iconify-icon> Pesanan</div>
-      <div class="smi"><iconify-icon icon="solar:settings-linear"></iconify-icon> Pengaturan</div>
+      <div class="smi" data-tab="flash"><iconify-icon icon="solar:bolt-bold"></iconify-icon> Flash Sale</div>
+      <div class="smi" data-tab="theme"><iconify-icon icon="solar:fire-bold"></iconify-icon> Kampanye Tematik</div>
+      <div class="smi" data-tab="notif"><iconify-icon icon="solar:bell-bing-bold"></iconify-icon> Notifikasi Promosi</div>
+      <div class="smlbl">Lainnya · di luar Area 6</div>
+      <div class="smi" data-area="Area 1 — Seller & Store Management"><iconify-icon icon="solar:box-linear"></iconify-icon> Produk</div>
+      <div class="smi" data-area="Area 3 — Order Management & Checkout"><iconify-icon icon="solar:bill-list-linear"></iconify-icon> Pesanan</div>
+      <div class="smi" data-area="Area 1 — Seller & Store Management"><iconify-icon icon="solar:settings-linear"></iconify-icon> Pengaturan</div>
     </div>
     <div class="stip"><b><iconify-icon icon="solar:lightbulb-bolt-bold"></iconify-icon> Tips NusaAds</b> Naikkan bid CPC di jam 19.00–21.00 — conversion rate tertinggi minggu ini.</div>
   </div>
@@ -153,6 +153,85 @@
       </div>
     </div>
 
+    <!-- ====== TAB: FLASH SALE ====== -->
+    <div id="tab-flash" style="display:none;">
+      <div class="smhead">
+        <h1>Flash Sale</h1>
+        <div class="datebox"><iconify-icon icon="solar:clock-circle-bold"></iconify-icon> Berakhir dalam <span data-count></span></div>
+      </div>
+
+      <div class="panel">
+        <h3><iconify-icon icon="solar:bolt-bold" style="color:var(--red);"></iconify-icon> Tambah Produk ke Flash Sale</h3>
+        <div class="fform">
+          <div class="fgroup full"><label>Produk</label><select id="fProd"></select></div>
+          <div class="fgroup"><label>Harga Flash (Rp) — di bawah harga normal</label><input id="fPrice" type="number" placeholder="cth: 52500" min="0"></div>
+          <div class="fgroup"><label>Kuota</label><input id="fQuota" type="number" placeholder="cth: 50" min="1"></div>
+        </div>
+        <p style="font-size:11.5px; color:var(--text-3); margin-top:10px;"><iconify-icon icon="solar:info-circle-bold"></iconify-icon> Produk yang masuk Flash Sale langsung tayang di bagian <b>Flash Sale</b> Beranda pembeli, lengkap dengan countdown & bar kuota.</p>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button class="primary-btn" onclick="addFlash()"><iconify-icon icon="solar:bolt-bold"></iconify-icon> Masukkan ke Flash Sale</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <h3>Produk Flash Sale Aktif</h3>
+        <table class="stable" id="flashTable"></table>
+      </div>
+    </div>
+
+    <!-- ====== TAB: KAMPANYE TEMATIK ====== -->
+    <div id="tab-theme" style="display:none;">
+      <div class="smhead">
+        <h1>Kampanye Tematik</h1>
+        <div class="datebox"><iconify-icon icon="solar:fire-bold"></iconify-icon> <span id="themeCount">…</span> kampanye diikuti</div>
+      </div>
+
+      <div class="panel">
+        <h3><iconify-icon icon="solar:add-circle-bold" style="color:var(--green);"></iconify-icon> Buat Kampanye Tematik</h3>
+        <div class="fform">
+          <div class="fgroup full"><label>Nama Kampanye</label><input id="tName" type="text" placeholder="cth: Pesta UMKM Akhir Tahun"></div>
+          <div class="fgroup full"><label>Periode</label><input id="tPeriod" type="text" placeholder="cth: 20–31 Des 2026"></div>
+          <div class="fgroup full"><label>Deskripsi</label><input id="tDesc" type="text" placeholder="cth: Diskon spesial produk UMKM pilihan"></div>
+        </div>
+        <p style="font-size:11.5px; color:var(--text-3); margin-top:10px;"><iconify-icon icon="solar:info-circle-bold"></iconify-icon> Kampanye baru otomatis mengirim notifikasi promosi ke pembeli.</p>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button class="primary-btn" onclick="createTheme()"><iconify-icon icon="solar:fire-bold"></iconify-icon> Publikasikan Kampanye</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <h3>Kampanye Tersedia</h3>
+        <div style="font-size:11.5px; color:var(--text-3); margin-top:-10px;">Daftarkan tokomu untuk ikut serta dalam kampanye belanja tematik NusaBeli</div>
+        <table class="stable" id="themeTable"></table>
+      </div>
+    </div>
+
+    <!-- ====== TAB: NOTIFIKASI PROMOSI ====== -->
+    <div id="tab-notif" style="display:none;">
+      <div class="smhead">
+        <h1>Notifikasi Promosi</h1>
+        <div class="datebox"><iconify-icon icon="solar:bell-bing-bold"></iconify-icon> <span id="notifCount">…</span> notifikasi terkirim</div>
+      </div>
+
+      <div class="panel">
+        <h3><iconify-icon icon="solar:bell-bing-bold" style="color:var(--green);"></iconify-icon> Kirim Notifikasi Promosi</h3>
+        <div class="fform">
+          <div class="fgroup full"><label>Pesan Notifikasi</label><input id="nTitle" type="text" placeholder="cth: Voucher baru 25% sudah bisa diklaim!"></div>
+          <div class="fgroup full"><label>Saluran</label>
+            <select id="nChannel"><option>In-app banner</option><option>Push notification</option><option>Email blast</option></select></div>
+        </div>
+        <p style="font-size:11.5px; color:var(--text-3); margin-top:10px;"><iconify-icon icon="solar:info-circle-bold"></iconify-icon> Notifikasi langsung muncul di lonceng <iconify-icon icon="solar:bell-linear"></iconify-icon> pembeli pada Beranda & seluruh halaman.</p>
+        <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+          <button class="primary-btn" onclick="createNotif()"><iconify-icon icon="solar:plain-bold"></iconify-icon> Kirim Notifikasi</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <h3>Notifikasi Terkirim</h3>
+        <table class="stable" id="notifTable"></table>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -160,13 +239,16 @@
 <script src="assets/app.js"></script>
 <script>
   function switchTab(name) {
-    ["dash", "ads", "vtoko"].forEach(t => {
+    ["dash", "ads", "vtoko", "flash", "theme", "notif"].forEach(t => {
       document.getElementById("tab-" + t).style.display = t === name ? "" : "none";
     });
     document.querySelectorAll(".smi[data-tab]").forEach(m => m.classList.toggle("on", m.dataset.tab === name));
     window.scrollTo({ top: 0 });
   }
   document.querySelectorAll(".smi[data-tab]").forEach(m => m.addEventListener("click", () => switchTab(m.dataset.tab)));
+  // menu di luar lingkup Area 6 — jelaskan, jangan biarkan tampak rusak
+  document.querySelectorAll(".smi[data-area]").forEach(m => m.addEventListener("click", () =>
+    NB.toast(`“${m.textContent.trim()}” ditangani ${m.dataset.area} — di luar lingkup Area 6.`, "solar:info-circle-bold", true)));
 
   function statusPill(s) {
     const cls = s === "Aktif" ? "p-on" : s === "Dijeda" ? "p-pause" : "p-done";
@@ -228,7 +310,124 @@
       const products = await NB.api("/api/products");
       document.getElementById("cProd").innerHTML =
         products.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+      // Flash Sale: hanya produk yang belum jadi flash sale
+      const free = products.filter(p => !p.flash);
+      document.getElementById("fProd").innerHTML = free.length
+        ? free.map(p => `<option value="${p.id}">${p.name} — ${NB.fmtRp(p.price)}</option>`).join("")
+        : `<option value="">Semua produk sudah di Flash Sale</option>`;
     } catch (e) {}
+  }
+
+  /* ---------- Flash Sale (CRUD → tayang di Beranda) ---------- */
+  async function renderFlash() {
+    let list;
+    try { list = await NB.api("/api/flash"); } catch (e) { return; }
+    const head = `<tr><th>Produk</th><th class="num">Harga Flash</th><th class="num">Harga Normal</th><th class="num">Kuota</th><th class="num">Terjual</th><th class="num">Sisa</th><th></th></tr>`;
+    document.getElementById("flashTable").innerHTML = head + (list.length ? list.map(p => `
+      <tr>
+        <td><b>${p.name}</b></td>
+        <td class="num" style="color:var(--red); font-weight:800;">${NB.fmtRp(p.price)}</td>
+        <td class="num"><span style="text-decoration:line-through; color:var(--text-3);">${p.orig_price ? NB.fmtRp(p.orig_price) : "—"}</span></td>
+        <td class="num">${p.quota}</td><td class="num">${p.quota_used}</td>
+        <td class="num"><b>${p.left}</b></td>
+        <td class="num"><button class="linkbtn red" onclick="removeFlash(${p.id}, '${p.name.replace(/'/g, "\\'")}')">Keluarkan</button></td>
+      </tr>`).join("") : `<tr><td colspan="7" style="text-align:center; color:var(--text-3);">Belum ada produk di Flash Sale.</td></tr>`);
+  }
+  async function addFlash() {
+    const product_id = document.getElementById("fProd").value;
+    const price = parseInt(document.getElementById("fPrice").value, 10);
+    const quota = parseInt(document.getElementById("fQuota").value, 10);
+    if (!product_id) { NB.toast("Pilih produk dulu.", "solar:danger-triangle-bold", true); return; }
+    if (!price || !quota) { NB.toast("Lengkapi harga flash & kuota.", "solar:danger-triangle-bold", true); return; }
+    try {
+      const r = await NB.api("/api/flash", "POST", { product_id, price, quota });
+      NB.toast(r.message, "solar:bolt-bold");
+      ["fPrice", "fQuota"].forEach(id => document.getElementById(id).value = "");
+      renderFlash(); fillProductSelect();
+    } catch (e) { NB.err(e); }
+  }
+  function removeFlash(id, name) {
+    NB.confirm("Keluarkan dari Flash Sale?", `<b>${name}</b> akan kembali ke harga normal dan tidak lagi tampil di Flash Sale Beranda.`, async () => {
+      try { const r = await NB.api("/api/flash?id=" + id, "DELETE"); NB.toast(r.message, "solar:trash-bin-trash-bold"); renderFlash(); fillProductSelect(); }
+      catch (e) { NB.err(e); }
+    }, "Ya, Keluarkan");
+  }
+
+  /* ---------- Kampanye Tematik ---------- */
+  function themeStatusPill(s) {
+    const cls = s === "Aktif" ? "p-on" : s === "Akan Datang" ? "p-pause" : "p-done";
+    return `<span class="pill ${cls}">${s}</span>`;
+  }
+  async function renderThemes() {
+    let list;
+    try { list = await NB.api("/api/themes"); } catch (e) { return; }
+    const head = `<tr><th>Kampanye</th><th>Periode</th><th>Status</th><th>Keikutsertaan</th><th></th></tr>`;
+    document.getElementById("themeTable").innerHTML = head + list.map(c => `
+      <tr>
+        <td><b>${c.name}</b><div style="font-size:11px; color:var(--text-3); font-weight:500; white-space:normal;">${c.desc}</div></td>
+        <td>${c.period}</td><td>${themeStatusPill(c.status)}</td>
+        <td>${c.joined ? `<span class="pill p-on">✓ Ikut</span>` : `<span class="pill" style="background:var(--bg-2); color:var(--text-3);">Belum ikut</span>`}</td>
+        <td class="num">
+          <button class="linkbtn" onclick="toggleTheme(${c.id})">${c.joined ? "Batal Ikut" : "Ikut Kampanye"}</button>
+          <button class="linkbtn red" onclick="deleteTheme(${c.id}, '${c.name.replace(/'/g, "\\'")}')">Hapus</button>
+        </td>
+      </tr>`).join("");
+    document.getElementById("themeCount").textContent = list.filter(c => c.joined).length;
+  }
+  async function toggleTheme(id) {
+    try { const r = await NB.api("/api/themes", "PATCH", { id }); NB.toast(r.message, r.joined ? "solar:check-circle-bold" : "solar:close-circle-bold"); renderThemes(); }
+    catch (e) { NB.err(e); }
+  }
+  async function createTheme() {
+    const name = document.getElementById("tName").value.trim();
+    const period = document.getElementById("tPeriod").value.trim();
+    const desc = document.getElementById("tDesc").value.trim();
+    if (!name) { NB.toast("Isi nama kampanye dulu.", "solar:danger-triangle-bold", true); return; }
+    try {
+      const r = await NB.api("/api/themes", "POST", { name, period, desc });
+      try { localStorage.removeItem(NB.NOTIF_READ_KEY); } catch (e) {}
+      NB.toast(r.message, "solar:fire-bold");
+      ["tName", "tPeriod", "tDesc"].forEach(id => document.getElementById(id).value = "");
+      renderThemes();
+    } catch (e) { NB.err(e); }
+  }
+  function deleteTheme(id, name) {
+    NB.confirm("Hapus kampanye?", `Kampanye <b>${name}</b> akan dihapus.`, async () => {
+      try { const r = await NB.api("/api/themes?id=" + id, "DELETE"); NB.toast(r.message, "solar:trash-bin-trash-bold"); renderThemes(); }
+      catch (e) { NB.err(e); }
+    }, "Ya, Hapus");
+  }
+
+  /* ---------- Notifikasi Promosi (→ lonceng pembeli) ---------- */
+  async function renderNotifs() {
+    let list;
+    try { list = await NB.api("/api/notifs"); } catch (e) { return; }
+    const head = `<tr><th>Pesan</th><th>Saluran / Waktu</th><th></th></tr>`;
+    document.getElementById("notifTable").innerHTML = head + list.map(n => `
+      <tr>
+        <td><iconify-icon icon="${n.icon}" style="color:var(--green); vertical-align:-0.2em;"></iconify-icon> <b style="white-space:normal;">${n.title}</b></td>
+        <td>${n.time_label}</td>
+        <td class="num"><button class="linkbtn red" onclick="deleteNotif(${n.idx})">Hapus</button></td>
+      </tr>`).join("");
+    document.getElementById("notifCount").textContent = list.length;
+  }
+  async function createNotif() {
+    const title = document.getElementById("nTitle").value.trim();
+    const channel = document.getElementById("nChannel").value;
+    if (!title) { NB.toast("Isi pesan notifikasi dulu.", "solar:danger-triangle-bold", true); return; }
+    try {
+      const r = await NB.api("/api/notifs", "POST", { title, channel });
+      try { localStorage.removeItem(NB.NOTIF_READ_KEY); } catch (e) {}
+      NB.toast(r.message, "solar:bell-bing-bold");
+      document.getElementById("nTitle").value = "";
+      renderNotifs();
+    } catch (e) { NB.err(e); }
+  }
+  function deleteNotif(idx) {
+    NB.confirm("Hapus notifikasi?", "Notifikasi ini akan hilang dari lonceng pembeli.", async () => {
+      try { const r = await NB.api("/api/notifs?id=" + idx, "DELETE"); NB.toast(r.message, "solar:trash-bin-trash-bold"); renderNotifs(); }
+      catch (e) { NB.err(e); }
+    }, "Ya, Hapus");
   }
 
   /* ---------- voucher toko (CRUD ke SQLite via API) ---------- */
@@ -267,7 +466,10 @@
     }, "Ya, Hapus");
   }
 
-  document.addEventListener("DOMContentLoaded", () => { renderCampaigns(); renderShopVouchers(); fillProductSelect(); });
+  document.addEventListener("DOMContentLoaded", () => {
+    renderCampaigns(); renderShopVouchers(); fillProductSelect();
+    renderFlash(); renderThemes(); renderNotifs();
+  });
 </script>
 </body>
 </html>
